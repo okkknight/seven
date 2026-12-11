@@ -62,7 +62,9 @@ def run_checks(client, url, token, os_name, arch, clock, directory):
     def register(ticket):
         return client.post('/runner/register', headers=auth(ticket), json=device_info)
 
-    assert client.get('/').status_code == 200
+    home = client.get('/')
+    assert home.status_code == 200
+    assert f'<base href="{url}/">' in home.text
     assert client.get('/api/devices', headers=auth('wrong-web-token')).status_code == 401
     assert client.get('/api/runner-builds', headers=auth('wrong-web-token')).status_code == 401
     response = client.get('/api/runner-builds')

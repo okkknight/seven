@@ -139,7 +139,7 @@ class App extends React.Component {
   }
 
   connect() {
-    const endpoint = new URL('./ws', location.href);
+    const endpoint = new URL('./ws', document.querySelector('base')?.href || location.href);
     endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const socket = new WebSocket(endpoint);
     this.ws = socket;

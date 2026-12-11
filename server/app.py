@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import hmac
+import html
 import io
 import json
 import logging
@@ -18,7 +19,7 @@ import httpx
 from agentscope.permission import PermissionBehavior, PermissionDecision
 from agentscope.tool import FunctionTool, Toolkit
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.websockets import WebSocketState
 from pydantic import BaseModel, Field, ValidationError
@@ -168,7 +169,9 @@ class Result(BaseModel):
 
 @app.get('/')
 async def home():
-    return FileResponse(ROOT / 'server/static/index.html')
+    document = (ROOT / 'server/static/index.html').read_text()
+    base = html.escape(BASE.rstrip('/') + '/', quote=True)
+    return HTMLResponse(document.replace('<head>', f'<head><base href="{base}">', 1))
 
 
 @app.get('/api/devices', dependencies=[Depends(admin)])
