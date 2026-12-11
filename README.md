@@ -1,4 +1,4 @@
-# Personal Agent Runner — MVP 0.1 / Codex 交接包
+# Seven
 
 **继续开发入口：** `CODEX_PROMPT.md`、`AGENTS.md`、`docs/REQUIREMENTS.md`、`docs/ACCEPTANCE.md`。已接入 AgentScope 2.0.13 + DeepSeek 的网页文字对话。
 
